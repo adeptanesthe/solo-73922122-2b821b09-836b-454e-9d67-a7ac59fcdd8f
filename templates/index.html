@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>治理提案票权核对</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <h1>治理提案票权核对</h1>
+  <p class="subtitle">快照块决定余额与委托；截止块前的最后一条回执决定投票。每份余额沿委托链计给第一个有投票的地址。</p>
+</header>
+
+<main>
+  <section class="panel controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">参数</h2>
+    <form id="tally-form" autocomplete="off">
+      <label>快照块
+        <input id="snapshot-block" name="snapshot_block" type="number" min="0" step="1" value="5" required>
+      </label>
+      <label>截止块
+        <input id="deadline-block" name="deadline_block" type="number" min="0" step="1" value="9" required>
+      </label>
+      <div class="buttons">
+        <button type="submit" id="run-btn">计票</button>
+        <button type="button" id="sample-btn" class="secondary">载入内置流水</button>
+        <button type="button" id="import-btn" class="secondary">导入流水文件</button>
+        <input id="ledger-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </form>
+    <p class="hint">同块记录按录入次序生效。快照含快照块本身，投票回执只取快照块之后至截止块（含）。流水上限 {{ limits.addresses }} 个地址、{{ limits.records }} 条记录。</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <noscript><p class="error">此页面需要 JavaScript 才能计票。</p></noscript>
+  </section>
+
+  <section class="panel" aria-labelledby="ledger-title">
+    <details>
+      <summary id="ledger-title">流水 JSON（可直接编辑）</summary>
+      <textarea id="ledger-json" spellcheck="false">{{ sample_json }}</textarea>
+    </details>
+  </section>
+
+  <section id="results" class="panel results" hidden aria-live="polite">
+    <h2>汇总</h2>
+    <div class="totals" id="totals"></div>
+    <p class="meta" id="meta"></p>
+
+    <div class="breakdown">
+      <div class="holder-list-wrap">
+        <h2>按持有人 <span class="muted">（点击查看路径）</span></h2>
+        <div class="filters" id="filters" role="group" aria-label="按结果筛选"></div>
+        <table class="holders">
+          <thead>
+            <tr><th>持有人</th><th class="num">票权</th><th>结果</th><th>归属</th></tr>
+          </thead>
+          <tbody id="holder-rows"></tbody>
+        </table>
+      </div>
+      <div class="detail" id="detail">
+        <h2>路径与归属</h2>
+        <p class="muted" id="detail-empty">点选左侧任一持有人查看其委托链。</p>
+        <div id="detail-body" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">本地核对工具 · 结果只依赖流水与两个块高，可重复复算</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

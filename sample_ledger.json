@@ -1,0 +1,322 @@
+{
+  "description": "内置合成流水：18 个地址、45 条记录。快照块 5、截止块 9 时，赞成 360、反对 490、未计入 3635，快照总票权 4485。",
+  "defaults": {
+    "snapshot_block": 5,
+    "deadline_block": 9
+  },
+  "records": [
+    {
+      "seq": 0,
+      "block": 1,
+      "kind": "balance",
+      "address": "alice",
+      "amount": 1000
+    },
+    {
+      "seq": 1,
+      "block": 1,
+      "kind": "balance",
+      "address": "bob",
+      "amount": 800
+    },
+    {
+      "seq": 2,
+      "block": 1,
+      "kind": "balance",
+      "address": "carol",
+      "amount": 600
+    },
+    {
+      "seq": 3,
+      "block": 1,
+      "kind": "balance",
+      "address": "dave",
+      "amount": 400
+    },
+    {
+      "seq": 4,
+      "block": 1,
+      "kind": "balance",
+      "address": "erin",
+      "amount": 300
+    },
+    {
+      "seq": 5,
+      "block": 1,
+      "kind": "balance",
+      "address": "frank",
+      "amount": 250
+    },
+    {
+      "seq": 6,
+      "block": 1,
+      "kind": "balance",
+      "address": "grace",
+      "amount": 200
+    },
+    {
+      "seq": 7,
+      "block": 1,
+      "kind": "balance",
+      "address": "heidi",
+      "amount": 150
+    },
+    {
+      "seq": 8,
+      "block": 1,
+      "kind": "balance",
+      "address": "ivan",
+      "amount": 120
+    },
+    {
+      "seq": 9,
+      "block": 1,
+      "kind": "balance",
+      "address": "judy",
+      "amount": 90
+    },
+    {
+      "seq": 10,
+      "block": 1,
+      "kind": "balance",
+      "address": "mallory",
+      "amount": 80
+    },
+    {
+      "seq": 11,
+      "block": 1,
+      "kind": "balance",
+      "address": "oscar",
+      "amount": 70
+    },
+    {
+      "seq": 12,
+      "block": 1,
+      "kind": "balance",
+      "address": "peggy",
+      "amount": 60
+    },
+    {
+      "seq": 13,
+      "block": 1,
+      "kind": "balance",
+      "address": "trent",
+      "amount": 50
+    },
+    {
+      "seq": 14,
+      "block": 1,
+      "kind": "balance",
+      "address": "victor",
+      "amount": 40
+    },
+    {
+      "seq": 15,
+      "block": 1,
+      "kind": "balance",
+      "address": "walter",
+      "amount": 30
+    },
+    {
+      "seq": 16,
+      "block": 1,
+      "kind": "balance",
+      "address": "wendy",
+      "amount": 20
+    },
+    {
+      "seq": 17,
+      "block": 1,
+      "kind": "balance",
+      "address": "zoe",
+      "amount": 10
+    },
+    {
+      "seq": 18,
+      "block": 2,
+      "kind": "balance",
+      "address": "alice",
+      "amount": 1200
+    },
+    {
+      "seq": 19,
+      "block": 2,
+      "kind": "balance",
+      "address": "zoe",
+      "amount": 25
+    },
+    {
+      "seq": 20,
+      "block": 3,
+      "kind": "delegate",
+      "address": "bob",
+      "delegate": "alice"
+    },
+    {
+      "seq": 21,
+      "block": 3,
+      "kind": "delegate",
+      "address": "carol",
+      "delegate": "bob"
+    },
+    {
+      "seq": 22,
+      "block": 3,
+      "kind": "delegate",
+      "address": "dave",
+      "delegate": "erin"
+    },
+    {
+      "seq": 23,
+      "block": 3,
+      "kind": "delegate",
+      "address": "frank",
+      "delegate": "grace"
+    },
+    {
+      "seq": 24,
+      "block": 3,
+      "kind": "delegate",
+      "address": "heidi",
+      "delegate": "ivan"
+    },
+    {
+      "seq": 25,
+      "block": 3,
+      "kind": "delegate",
+      "address": "mallory",
+      "delegate": "oscar"
+    },
+    {
+      "seq": 26,
+      "block": 3,
+      "kind": "delegate",
+      "address": "trent",
+      "delegate": "victor"
+    },
+    {
+      "seq": 27,
+      "block": 3,
+      "kind": "delegate",
+      "address": "zoe",
+      "delegate": "alice"
+    },
+    {
+      "seq": 28,
+      "block": 4,
+      "kind": "delegate",
+      "address": "erin",
+      "delegate": "dave"
+    },
+    {
+      "seq": 29,
+      "block": 4,
+      "kind": "delegate",
+      "address": "grace",
+      "delegate": "frank"
+    },
+    {
+      "seq": 30,
+      "block": 4,
+      "kind": "delegate",
+      "address": "ivan",
+      "delegate": "judy"
+    },
+    {
+      "seq": 31,
+      "block": 4,
+      "kind": "delegate",
+      "address": "oscar",
+      "delegate": "peggy"
+    },
+    {
+      "seq": 32,
+      "block": 4,
+      "kind": "delegate",
+      "address": "peggy",
+      "delegate": "mallory"
+    },
+    {
+      "seq": 33,
+      "block": 4,
+      "kind": "delegate",
+      "address": "trent",
+      "delegate": "wendy"
+    },
+    {
+      "seq": 34,
+      "block": 5,
+      "kind": "balance",
+      "address": "walter",
+      "amount": 35
+    },
+    {
+      "seq": 35,
+      "block": 5,
+      "kind": "balance",
+      "address": "walter",
+      "amount": 30
+    },
+    {
+      "seq": 36,
+      "block": 6,
+      "kind": "balance",
+      "address": "alice",
+      "amount": 9999
+    },
+    {
+      "seq": 37,
+      "block": 6,
+      "kind": "vote",
+      "address": "alice",
+      "choice": "for"
+    },
+    {
+      "seq": 38,
+      "block": 6,
+      "kind": "vote",
+      "address": "judy",
+      "choice": "for"
+    },
+    {
+      "seq": 39,
+      "block": 6,
+      "kind": "vote",
+      "address": "victor",
+      "choice": "against"
+    },
+    {
+      "seq": 40,
+      "block": 7,
+      "kind": "vote",
+      "address": "grace",
+      "choice": "against"
+    },
+    {
+      "seq": 41,
+      "block": 7,
+      "kind": "withdraw",
+      "address": "alice"
+    },
+    {
+      "seq": 42,
+      "block": 7,
+      "kind": "delegate",
+      "address": "walter",
+      "delegate": "victor"
+    },
+    {
+      "seq": 43,
+      "block": 8,
+      "kind": "vote",
+      "address": "wendy",
+      "choice": "for"
+    },
+    {
+      "seq": 44,
+      "block": 9,
+      "kind": "withdraw",
+      "address": "wendy"
+    }
+  ]
+}

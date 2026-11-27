@@ -1,0 +1,573 @@
+{
+  "description": "内置 DAO 拨款演练：三份提案，每份 10 个收款地址。同一地址 alice 可合并 3 份提案的证明领取；先用 2 份领取，再用 3 份整批重放会被整批拒绝，第 3 份仍可单领。",
+  "demo_address": "alice",
+  "proposals": [
+    {
+      "proposal_id": "P-2026-014",
+      "snapshot_block": 5,
+      "deadline_block": 9,
+      "records": [
+        {
+          "seq": 0,
+          "block": 1,
+          "kind": "balance",
+          "address": "alice",
+          "amount": 1200
+        },
+        {
+          "seq": 1,
+          "block": 1,
+          "kind": "balance",
+          "address": "bob",
+          "amount": 800
+        },
+        {
+          "seq": 2,
+          "block": 1,
+          "kind": "balance",
+          "address": "carol",
+          "amount": 600
+        },
+        {
+          "seq": 3,
+          "block": 1,
+          "kind": "balance",
+          "address": "dave",
+          "amount": 400
+        },
+        {
+          "seq": 4,
+          "block": 1,
+          "kind": "balance",
+          "address": "erin",
+          "amount": 300
+        },
+        {
+          "seq": 5,
+          "block": 1,
+          "kind": "balance",
+          "address": "frank",
+          "amount": 250
+        },
+        {
+          "seq": 6,
+          "block": 1,
+          "kind": "balance",
+          "address": "grace",
+          "amount": 200
+        },
+        {
+          "seq": 7,
+          "block": 1,
+          "kind": "balance",
+          "address": "heidi",
+          "amount": 150
+        },
+        {
+          "seq": 8,
+          "block": 1,
+          "kind": "balance",
+          "address": "ivan",
+          "amount": 120
+        },
+        {
+          "seq": 9,
+          "block": 1,
+          "kind": "balance",
+          "address": "judy",
+          "amount": 90
+        },
+        {
+          "seq": 10,
+          "block": 6,
+          "kind": "vote",
+          "address": "alice",
+          "choice": "for"
+        },
+        {
+          "seq": 11,
+          "block": 6,
+          "kind": "vote",
+          "address": "bob",
+          "choice": "for"
+        },
+        {
+          "seq": 12,
+          "block": 6,
+          "kind": "vote",
+          "address": "carol",
+          "choice": "for"
+        },
+        {
+          "seq": 13,
+          "block": 6,
+          "kind": "vote",
+          "address": "dave",
+          "choice": "for"
+        },
+        {
+          "seq": 14,
+          "block": 6,
+          "kind": "vote",
+          "address": "erin",
+          "choice": "for"
+        },
+        {
+          "seq": 15,
+          "block": 6,
+          "kind": "vote",
+          "address": "frank",
+          "choice": "for"
+        },
+        {
+          "seq": 16,
+          "block": 6,
+          "kind": "vote",
+          "address": "grace",
+          "choice": "against"
+        },
+        {
+          "seq": 17,
+          "block": 6,
+          "kind": "vote",
+          "address": "heidi",
+          "choice": "against"
+        },
+        {
+          "seq": 18,
+          "block": 6,
+          "kind": "vote",
+          "address": "ivan",
+          "choice": "for"
+        },
+        {
+          "seq": 19,
+          "block": 6,
+          "kind": "vote",
+          "address": "judy",
+          "choice": "for"
+        }
+      ],
+      "payees": [
+        {
+          "address": "alice",
+          "amount": 5000
+        },
+        {
+          "address": "bob",
+          "amount": 3200
+        },
+        {
+          "address": "carol",
+          "amount": 1800
+        },
+        {
+          "address": "dave",
+          "amount": 900
+        },
+        {
+          "address": "erin",
+          "amount": 700
+        },
+        {
+          "address": "frank",
+          "amount": 650
+        },
+        {
+          "address": "grace",
+          "amount": 400
+        },
+        {
+          "address": "heidi",
+          "amount": 300
+        },
+        {
+          "address": "ivan",
+          "amount": 250
+        },
+        {
+          "address": "judy",
+          "amount": 120
+        }
+      ]
+    },
+    {
+      "proposal_id": "P-2026-015",
+      "snapshot_block": 5,
+      "deadline_block": 9,
+      "records": [
+        {
+          "seq": 0,
+          "block": 1,
+          "kind": "balance",
+          "address": "alice",
+          "amount": 1200
+        },
+        {
+          "seq": 1,
+          "block": 1,
+          "kind": "balance",
+          "address": "bob",
+          "amount": 800
+        },
+        {
+          "seq": 2,
+          "block": 1,
+          "kind": "balance",
+          "address": "carol",
+          "amount": 600
+        },
+        {
+          "seq": 3,
+          "block": 1,
+          "kind": "balance",
+          "address": "dave",
+          "amount": 400
+        },
+        {
+          "seq": 4,
+          "block": 1,
+          "kind": "balance",
+          "address": "erin",
+          "amount": 300
+        },
+        {
+          "seq": 5,
+          "block": 1,
+          "kind": "balance",
+          "address": "frank",
+          "amount": 250
+        },
+        {
+          "seq": 6,
+          "block": 1,
+          "kind": "balance",
+          "address": "grace",
+          "amount": 200
+        },
+        {
+          "seq": 7,
+          "block": 1,
+          "kind": "balance",
+          "address": "heidi",
+          "amount": 150
+        },
+        {
+          "seq": 8,
+          "block": 1,
+          "kind": "balance",
+          "address": "ivan",
+          "amount": 120
+        },
+        {
+          "seq": 9,
+          "block": 1,
+          "kind": "balance",
+          "address": "judy",
+          "amount": 90
+        },
+        {
+          "seq": 10,
+          "block": 6,
+          "kind": "vote",
+          "address": "alice",
+          "choice": "against"
+        },
+        {
+          "seq": 11,
+          "block": 6,
+          "kind": "vote",
+          "address": "bob",
+          "choice": "for"
+        },
+        {
+          "seq": 12,
+          "block": 6,
+          "kind": "vote",
+          "address": "carol",
+          "choice": "for"
+        },
+        {
+          "seq": 13,
+          "block": 6,
+          "kind": "vote",
+          "address": "dave",
+          "choice": "for"
+        },
+        {
+          "seq": 14,
+          "block": 6,
+          "kind": "vote",
+          "address": "erin",
+          "choice": "for"
+        },
+        {
+          "seq": 15,
+          "block": 6,
+          "kind": "vote",
+          "address": "frank",
+          "choice": "against"
+        },
+        {
+          "seq": 16,
+          "block": 6,
+          "kind": "vote",
+          "address": "grace",
+          "choice": "for"
+        },
+        {
+          "seq": 17,
+          "block": 6,
+          "kind": "vote",
+          "address": "heidi",
+          "choice": "for"
+        },
+        {
+          "seq": 18,
+          "block": 6,
+          "kind": "vote",
+          "address": "ivan",
+          "choice": "against"
+        },
+        {
+          "seq": 19,
+          "block": 6,
+          "kind": "vote",
+          "address": "judy",
+          "choice": "for"
+        }
+      ],
+      "payees": [
+        {
+          "address": "alice",
+          "amount": 2600
+        },
+        {
+          "address": "bob",
+          "amount": 1500
+        },
+        {
+          "address": "carol",
+          "amount": 1100
+        },
+        {
+          "address": "dave",
+          "amount": 600
+        },
+        {
+          "address": "erin",
+          "amount": 450
+        },
+        {
+          "address": "frank",
+          "amount": 380
+        },
+        {
+          "address": "grace",
+          "amount": 300
+        },
+        {
+          "address": "heidi",
+          "amount": 220
+        },
+        {
+          "address": "ivan",
+          "amount": 180
+        },
+        {
+          "address": "judy",
+          "amount": 100
+        }
+      ]
+    },
+    {
+      "proposal_id": "P-2026-016",
+      "snapshot_block": 5,
+      "deadline_block": 9,
+      "records": [
+        {
+          "seq": 0,
+          "block": 1,
+          "kind": "balance",
+          "address": "alice",
+          "amount": 1200
+        },
+        {
+          "seq": 1,
+          "block": 1,
+          "kind": "balance",
+          "address": "bob",
+          "amount": 800
+        },
+        {
+          "seq": 2,
+          "block": 1,
+          "kind": "balance",
+          "address": "carol",
+          "amount": 600
+        },
+        {
+          "seq": 3,
+          "block": 1,
+          "kind": "balance",
+          "address": "dave",
+          "amount": 400
+        },
+        {
+          "seq": 4,
+          "block": 1,
+          "kind": "balance",
+          "address": "erin",
+          "amount": 300
+        },
+        {
+          "seq": 5,
+          "block": 1,
+          "kind": "balance",
+          "address": "frank",
+          "amount": 250
+        },
+        {
+          "seq": 6,
+          "block": 1,
+          "kind": "balance",
+          "address": "grace",
+          "amount": 200
+        },
+        {
+          "seq": 7,
+          "block": 1,
+          "kind": "balance",
+          "address": "heidi",
+          "amount": 150
+        },
+        {
+          "seq": 8,
+          "block": 1,
+          "kind": "balance",
+          "address": "ivan",
+          "amount": 120
+        },
+        {
+          "seq": 9,
+          "block": 1,
+          "kind": "balance",
+          "address": "judy",
+          "amount": 90
+        },
+        {
+          "seq": 10,
+          "block": 6,
+          "kind": "vote",
+          "address": "alice",
+          "choice": "for"
+        },
+        {
+          "seq": 11,
+          "block": 6,
+          "kind": "vote",
+          "address": "bob",
+          "choice": "against"
+        },
+        {
+          "seq": 12,
+          "block": 6,
+          "kind": "vote",
+          "address": "carol",
+          "choice": "for"
+        },
+        {
+          "seq": 13,
+          "block": 6,
+          "kind": "vote",
+          "address": "dave",
+          "choice": "for"
+        },
+        {
+          "seq": 14,
+          "block": 6,
+          "kind": "vote",
+          "address": "erin",
+          "choice": "against"
+        },
+        {
+          "seq": 15,
+          "block": 6,
+          "kind": "vote",
+          "address": "frank",
+          "choice": "for"
+        },
+        {
+          "seq": 16,
+          "block": 6,
+          "kind": "vote",
+          "address": "grace",
+          "choice": "for"
+        },
+        {
+          "seq": 17,
+          "block": 6,
+          "kind": "vote",
+          "address": "heidi",
+          "choice": "for"
+        },
+        {
+          "seq": 18,
+          "block": 6,
+          "kind": "vote",
+          "address": "ivan",
+          "choice": "for"
+        },
+        {
+          "seq": 19,
+          "block": 6,
+          "kind": "vote",
+          "address": "judy",
+          "choice": "against"
+        }
+      ],
+      "payees": [
+        {
+          "address": "alice",
+          "amount": 1800
+        },
+        {
+          "address": "bob",
+          "amount": 950
+        },
+        {
+          "address": "carol",
+          "amount": 700
+        },
+        {
+          "address": "dave",
+          "amount": 520
+        },
+        {
+          "address": "erin",
+          "amount": 410
+        },
+        {
+          "address": "frank",
+          "amount": 360
+        },
+        {
+          "address": "grace",
+          "amount": 280
+        },
+        {
+          "address": "heidi",
+          "amount": 200
+        },
+        {
+          "address": "ivan",
+          "amount": 150
+        },
+        {
+          "address": "judy",
+          "amount": 95
+        }
+      ]
+    }
+  ]
+}

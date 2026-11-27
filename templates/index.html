@@ -64,10 +64,101 @@
       </div>
     </div>
   </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- DAO disbursement drill                                              -->
+  <!-- ------------------------------------------------------------------ -->
+  <section id="dao" class="panel dao" aria-labelledby="dao-title">
+    <h2 id="dao-title">DAO 拨款演练</h2>
+    <p class="subtitle dao-lead">财务提交提案编号、合成计票流水、快照块、截止块和拨款名单。
+      只有赞成票权多于反对票权才能发布，同一提案只发布一次。收款人可把同一地址在最多
+      {{ limits.dao_proofs }} 个提案中的领取证明合并成一笔付款。</p>
+    <div class="buttons dao-toolbar">
+      <button type="button" id="dao-load-sample" class="secondary">载入并发布内置提案</button>
+      <button type="button" id="dao-refresh" class="secondary">刷新</button>
+      <label class="toggle"><input type="checkbox" id="dao-persist"> 显示已保存的状态（跳过自动重建）</label>
+    </div>
+    <p id="dao-error" class="error" role="alert" hidden></p>
+    <p id="dao-flash" class="flash" hidden></p>
+
+    <details class="dao-form-wrap">
+      <summary>财务：发布新提案</summary>
+      <form id="dao-form" class="dao-form" autocomplete="off">
+        <label>提案编号
+          <input id="dao-proposal-id" type="text" maxlength="128" placeholder="例如 P-2026-020" required>
+        </label>
+        <div class="dao-narrow">
+          <label>快照块
+            <input id="dao-snapshot" type="number" min="0" step="1" value="5" required>
+          </label>
+          <label>截止块
+            <input id="dao-deadline" type="number" min="0" step="1" value="9" required>
+          </label>
+        </div>
+        <label>计票流水 JSON
+          <textarea id="dao-ledger" spellcheck="false" class="dao-ledger"></textarea>
+        </label>
+        <label>拨款名单 JSON（地址 → 金额，正整数的代币最小单位，最多 {{ limits.dao_payees }} 个地址）
+          <textarea id="dao-payees" spellcheck="false" class="dao-payees"></textarea>
+        </label>
+        <div class="buttons">
+          <button type="submit" id="dao-publish-btn">校验并发布</button>
+        </div>
+      </form>
+    </details>
+
+    <div id="dao-proposals" class="dao-proposals" hidden>
+      <h3>已发布提案</h3>
+      <p class="muted dao-hint">点选提案查看拨款名单；点地址可复制绑定该提案、地址与金额的领取证明。</p>
+      <table class="dao-table proposals">
+        <thead>
+          <tr><th>提案</th><th class="num">赞成 / 反对</th><th class="num">名单</th><th>Merkle 根</th></tr>
+        </thead>
+        <tbody id="dao-proposal-rows"></tbody>
+      </table>
+      <div id="dao-payees-panel" class="dao-payees-panel" hidden>
+        <h4 id="dao-payees-title"></h4>
+        <p class="muted">点选地址复制该地址的领取证明（JSON）。</p>
+        <div id="dao-payee-chips" class="chips"></div>
+      </div>
+    </div>
+
+    <div class="dao-claims">
+      <div class="dao-claim-box">
+        <h3>领取证明</h3>
+        <textarea id="dao-proof-json" spellcheck="false" class="dao-proof" aria-label="领取证明 JSON"></textarea>
+        <div class="buttons">
+          <button type="button" id="dao-proof-use" class="secondary">加入本批</button>
+          <button type="button" id="dao-proof-clear" class="secondary">清空输入</button>
+        </div>
+      </div>
+      <div class="dao-claim-box">
+        <h3>本批领取 <span class="muted">（同一地址 / 最多 {{ limits.dao_proofs }} 项）</span></h3>
+        <p id="dao-claim-address" class="muted">尚未加入证明。</p>
+        <ul id="dao-batch" class="dao-batch"></ul>
+        <div class="buttons">
+          <button type="button" id="dao-clear-batch" class="secondary">清空本批</button>
+          <button type="button" id="dao-claim-btn">合并领取</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dao-payments-wrap" class="dao-payments" hidden>
+      <h3>到账记录 <span class="muted">（持久化保存，服务重启后仍可核对）</span></h3>
+      <table class="dao-table payments">
+        <thead>
+          <tr><th class="num">#</th><th>地址</th><th class="num">到账金额</th><th>含提案</th><th>时间</th></tr>
+        </thead>
+        <tbody id="dao-payment-rows"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">本地核对工具 · 结果只依赖流水与两个块高，可重复复算</footer>
 
 <script src="{{ url_for('static', filename='app.js') }}"></script>
+<script id="sample-dao-data" type="application/json">{{ sample_dao_json | safe }}</script>
+<script src="{{ url_for('static', filename='dao.js') }}"></script>
 </body>
 </html>
